@@ -241,12 +241,12 @@ def main() -> None:
     # letter version: merged reference (09 vs all six other hours) as the first column
     if (D / "regression_merged.csv").exists():
         mg = pd.read_csv(D / "regression_merged.csv").set_index(["method", "cls"])
-        cols = [("all6", None), ("main", None), ("far", None), ("pre", None)]
-        L = [r"\begin{tabular}{lrrrrrrrr}", r"\toprule",
-             r" & \multicolumn{2}{c}{All six} & \multicolumn{2}{c}{08 and 10} & \multicolumn{2}{c}{06, 07, 11, 12} & \multicolumn{2}{c}{08 only} \\",
-             r"\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}",
-             r"09h speed (km/h) & Min. & $p$ & Min. & $p$ & Min. & $p$ & Min. & $p$ \\", r"\midrule",
-             r"\multicolumn{9}{l}{\textit{Precision-weighted cells (main version)}} \\"]  # fmt: skip
+        cols = [("all6", None), ("main", None), ("far", None)]
+        L = [r"\begin{tabular}{lrrrrrr}", r"\toprule",
+             r" & \multicolumn{2}{c}{All six} & \multicolumn{2}{c}{08 and 10} & \multicolumn{2}{c}{06, 07, 11, 12} \\",
+             r"\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}",
+             r"09h speed (km/h) & Min. & $p$ & Min. & $p$ & Min. & $p$ \\", r"\midrule",
+             r"\multicolumn{7}{l}{\textit{Precision-weighted cells (main version)}} \\"]  # fmt: skip
 
         def get(meth, tab, con, c):
             return mg.loc[(meth, c)] if con == "all6" else tab.loc[(con, c)]
@@ -259,7 +259,7 @@ def main() -> None:
             L.append(f"\\quad {CLS[c]} & " + " & ".join(cells) + r" \\")
         L += [
             r"\addlinespace",
-            r"\multicolumn{9}{l}{\textit{Cells at 50--70 km/h, other estimators}} \\",
+            r"\multicolumn{7}{l}{\textit{Cells at 50--70 km/h, other estimators}} \\",
         ]
         for lab, meth, tab in (("Unweighted cells", "controls", ru),
                                ("Unweighted, no weather", "nocontrols", rn),

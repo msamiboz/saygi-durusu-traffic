@@ -60,7 +60,7 @@ One question, one design, one table, one figure:
 - Everything else: "Online Appendix (SSRN)".
 
 ## Spatial framing for LSRS (things to make visible)
-- The unit is a geohash-6 cell (about 1.2 × 0.6 km), and the outcome is a road-network speed.
+- The unit is a geohash-6 cell (about 0.9 × 0.6 km), and the outcome is a road-network speed.
 - Spatial heterogeneity by speed class (which roads) and by neighbourhood vote share (which places).
 - Spatial dependence: Moran's I is positive on 100% of placebo dates (mean 0.16), which is why
   inference is done at the date level. The event is not more clustered than other dates (p = 0.16),

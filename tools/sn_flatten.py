@@ -159,6 +159,7 @@ def main(src: str, out: str) -> None:
     )
     (out / "title_page.tex").write_text(
         ascii_tex(rf"""\documentclass[pdflatex,sn-basic]{{sn-jnl}}
+\usepackage{{amsmath}}
 \begin{{document}}
 \title{{{title}}}
 \author*[1]{{\fnm{{{a["first"]}}} \sur{{{a["last"]}}}}}\email{{{a["email"]}}}
@@ -170,7 +171,7 @@ def main(src: str, out: str) -> None:
 \bmhead{{Funding}} No funding was received for this work.
 \bmhead{{Data availability}} All data are public: Istanbul Metropolitan Municipality open data portal
 (hourly traffic density data set), Turkish Statistical Institute election results, Open-Meteo and
-OpenStreetMap. Code that reproduces every number, table and figure will be made public on publication.
+OpenStreetMap. The code that reproduces every number, table and figure is publicly available.
 \bmhead{{Generative AI and AI-assisted technologies}} During the preparation of this work the author
 used Claude (Anthropic) to write and debug the analysis code and to draft and edit the text. The author
 takes full responsibility for the content of the article.
