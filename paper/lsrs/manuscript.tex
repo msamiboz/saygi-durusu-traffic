@@ -10,6 +10,9 @@
 
 \raggedbottom
 
+\newcommand{\regMergedFast}{0.46}
+\newcommand{\pRegMergedFast}{0.018}
+\newcommand{\negRegMergedFast}{5}
 \newcommand{\regUnwFast}{0.55}
 \newcommand{\pRegUnwFast}{0.010}
 \newcommand{\regRbFast}{0.56}
@@ -412,7 +415,7 @@ from an ordinary date. On roads that usually flow at 50--70 km/h it is slower in
 the equivalent of \minFast{} minutes of full stop per vehicle, and a fixed-effects regression with
 weather controls and precision-weighted cells gives \regMainFast{} minutes. On slow local streets the
 response rises with the neighbourhood vote for the secular Republican People's Party (CHP), in all
-five years. Daily speed anomalies are spatially clustered on every date (Moran's $I$), so
+five years. Daily speed anomalies are spatially clustered on every date, so
 inference is carried out over dates rather than cells. Because the data discard stationary vehicles,
 the estimates are lower bounds on the delay.}
 
@@ -428,7 +431,7 @@ the estimates are lower bounds on the delay.}
 At 09:05 on 10 November, the minute in 1938 when Mustafa Kemal Atat\"urk, founder of the Republic, died, sirens sound across
 Turkey, people stand in silence, and many drivers stop where they are. No rule obliges them to stop,
 and how many do has never been measured. A synchronized stop on the road, however, leaves a trace in
-traffic data, and that trace is behaviour.
+traffic data.
 
 This letter measures the trace and locates it in space. The data are the hourly speeds that the
 Istanbul Metropolitan Municipality (\.{I}BB) publishes for geohash cells of about 1.2 by 0.6 km. The
@@ -561,38 +564,41 @@ the same weekday (vertical position jittered); filled diamonds are 10 November.}
 \end{figure}
 
 Table~\ref{tab:reg} gives the regression version, which also uses the days between the pool dates,
-fixed effects and weather. It confirms the result for the 50--70 class, again in all five years. The
-contrast also responds to a fast neighbouring hour, and on 10 November the 10:00 hour was itself fast
-in these cells; against hours that do not adjoin the siren the estimate is smaller and also negative in
-every year. Weighting observations by a Huber fit gives a smaller estimate because it trims the event
+fixed effects and weather. Its first column measures the 09:00 hour against all six other morning
+hours, the reference also used for the political gradient below; the other columns split this
+reference. With precision-weighted cells the 50--70 class is slower against every reference, in all
+five years against the merged and the adjacent hours. The estimate is largest against the adjacent
+hours, because on 10 November the 10:00 hour was itself fast in these cells, and smallest against the
+08:00 hour alone. Weighting observations by a Huber fit gives a smaller estimate because it trims the event
 itself: among slow 09:00 cell-hours it down-weights \hbEventNeg\% on 10 November against
 \hbPlaceboNeg\% on placebo dates.
 
 \begin{table}[t]\centering
 \caption{Regression version. Cell-by-date and cell-by-day-type-by-hour effects, school-break hour
 effects, and hourly rain and temperature are partialled out over all days within eight weeks of
-10 November; the event statistic uses the residuals of the pool dates. Minutes are full-stop-equivalent
+10 November; the event statistic uses the residuals of the pool dates. Column headings give the reference
+hours for 09:00; ``All six'' is the mean of 06, 07, 08, 10, 11 and 12. Minutes are full-stop-equivalent
 minutes; $p$-values are one-sided placebo-date $p$-values.}
 \label{tab:reg}
 {\footnotesize\setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{lrrrrrr}
+\begin{tabular}{lrrrrrrrr}
 \toprule
- & \multicolumn{2}{c}{09 vs 08 and 10} & \multicolumn{2}{c}{09 vs 06, 07, 11, 12} & \multicolumn{2}{c}{09 vs 08} \\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
-Usual 09h speed (km/h) & Minutes & $p$ & Minutes & $p$ & Minutes & $p$ \\
+ & \multicolumn{2}{c}{All six} & \multicolumn{2}{c}{08 and 10} & \multicolumn{2}{c}{06, 07, 11, 12} & \multicolumn{2}{c}{08 only} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+09h speed (km/h) & Min. & $p$ & Min. & $p$ & Min. & $p$ & Min. & $p$ \\
 \midrule
-\multicolumn{7}{l}{\textit{Precision-weighted cells (main version)}} \\
-\quad All cells & 0.05 & 0.376 & \ensuremath{-}0.03 & 0.553 & \ensuremath{-}0.17 & 0.792 \\
-\quad $<30$ & \ensuremath{-}0.04 & 0.561 & 0.29 & 0.215 & \ensuremath{-}0.46 & 0.890 \\
-\quad 30--50 & 0.24 & 0.115 & 0.24 & 0.243 & \ensuremath{-}0.37 & 0.832 \\
-\quad 50--70 & 0.57 & 0.002 & 0.41 & 0.062 & 0.28 & 0.174 \\
-\quad $\geq 70$ & \ensuremath{-}0.07 & 0.640 & \ensuremath{-}0.26 & 0.869 & \ensuremath{-}0.12 & 0.653 \\
+\multicolumn{9}{l}{\textit{Precision-weighted cells (main version)}} \\
+\quad All cells & \ensuremath{-}0.01 & 0.511 & 0.05 & 0.376 & \ensuremath{-}0.03 & 0.553 & \ensuremath{-}0.17 & 0.792 \\
+\quad $<30$ & 0.18 & 0.275 & \ensuremath{-}0.04 & 0.561 & 0.29 & 0.215 & \ensuremath{-}0.46 & 0.890 \\
+\quad 30--50 & 0.24 & 0.190 & 0.24 & 0.115 & 0.24 & 0.243 & \ensuremath{-}0.37 & 0.832 \\
+\quad 50--70 & 0.46 & 0.018 & 0.57 & 0.002 & 0.41 & 0.062 & 0.28 & 0.174 \\
+\quad $\geq 70$ & \ensuremath{-}0.20 & 0.835 & \ensuremath{-}0.07 & 0.640 & \ensuremath{-}0.26 & 0.869 & \ensuremath{-}0.12 & 0.653 \\
 \addlinespace
-\multicolumn{7}{l}{\textit{Cells at 50--70 km/h, other estimators}} \\
-\quad Unweighted cells & 0.55 & 0.010 & 0.26 & 0.219 & 0.28 & 0.238 \\
-\quad Unweighted, no weather controls & 0.61 & 0.005 & 0.31 & 0.179 & 0.32 & 0.206 \\
-\quad Huber background fit, plain mean & 0.56 & 0.009 & 0.27 & 0.211 & 0.29 & 0.228 \\
-\quad Full Huber (weights on every residual) & 0.24 & 0.040 & 0.10 & 0.305 & \ensuremath{-}0.02 & 0.536 \\
+\multicolumn{9}{l}{\textit{Cells at 50--70 km/h, other estimators}} \\
+\quad Unweighted cells & 0.36 & 0.103 & 0.55 & 0.010 & 0.26 & 0.219 & 0.28 & 0.238 \\
+\quad Unweighted, no weather & 0.41 & 0.073 & 0.61 & 0.005 & 0.31 & 0.179 & 0.32 & 0.206 \\
+\quad Huber fit, plain mean & 0.37 & 0.098 & 0.56 & 0.009 & 0.27 & 0.211 & 0.29 & 0.228 \\
+\quad Huber weights on all residuals & 0.15 & 0.187 & 0.24 & 0.040 & 0.10 & 0.305 & \ensuremath{-}0.02 & 0.536 \\
 \bottomrule
 \end{tabular}\par}
 \end{table}
@@ -610,7 +616,7 @@ CHP share is higher. $p$-values are two-sided placebo-date $p$-values.}
 \toprule
  & \multicolumn{2}{c}{District, 2024 local} & \multicolumn{2}{c}{Neighbourhood, 2023 general} & \multicolumn{2}{c}{Neighbourhood, 2024 local} \\
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
-Usual 09h speed (km/h) & Slope & $p$ & Slope & $p$ & Slope & $p$ \\
+09h speed (km/h) & Slope & $p$ & Slope & $p$ & Slope & $p$ \\
 \midrule
 All cells & \ensuremath{-}0.21 & 0.184 & \ensuremath{-}0.26 & 0.108 & \ensuremath{-}0.21 & 0.190 \\
 $<30$ & \ensuremath{-}0.41 & 0.032 & \ensuremath{-}0.92 & 0.0009 & \ensuremath{-}1.02 & 0.0004 \\
@@ -639,15 +645,7 @@ the absence of a gradient at district level fits the more inclusive commemoratio
 
 \subsection{Robustness}
 
-Table~\ref{tab:rob} varies one choice at a time for the 50--70 class. Pools from the two adjacent weeks
-to every same-weekday date of the year, trend removal and weather adjustment leave the estimate
-significant. The pandemic years do not drive it. In 2020, schools did not reopen after the autumn break of
-16--20 November and a nationwide weekend curfew began on 20 November, both after the event; keeping
-only the 2020 dates before 20 November, or only the years 2022--2024, gives similar estimates. The estimate is sensitive to the reference hour, and is weakest
-against 08:00 alone. A stop equivalent to half a minute over all cells would be detected in
-\powerAllHalf\% of simulations, so the small city-wide estimate is informative.
-
-\begin{table}[!b]\centering
+\begin{table}[!t]\centering
 \caption{Robustness, cells at 50--70~km/h. Each row changes one feature of the main specification.
 $p$-values are one-sided placebo-date $p$-values; ``Years $<0$'' counts years with a negative
 estimate.}
@@ -684,6 +682,16 @@ Specification & Minutes & $p$ & Years $<0$ \\
 \bottomrule
 \end{tabular}\par}
 \end{table}
+
+
+Table~\ref{tab:rob} varies one choice at a time for the 50--70 class. Pools from the two adjacent weeks
+to every same-weekday date of the year, trend removal and weather adjustment leave the estimate
+significant. The pandemic years do not drive it: keeping only the 2020 dates before the school closures and
+curfews that began on 20 November 2020, or only the years 2022--2024, gives similar estimates. The estimate is sensitive to the reference hour, and is weakest
+against 08:00 alone. A stop equivalent to half a minute over all cells would be detected in
+\powerAllHalf\% of simulations, so the small city-wide estimate is informative.
+
+
 
 \section{Conclusion}
 

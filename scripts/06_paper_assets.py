@@ -238,6 +238,44 @@ def main() -> None:
         L.append(f"\\quad {lab} & " + " & ".join(cells) + r" \\")
     L += [r"\bottomrule", r"\end{tabular}"]
     write("regression", L)
+    # letter version: merged reference (09 vs all six other hours) as the first column
+    if (D / "regression_merged.csv").exists():
+        mg = pd.read_csv(D / "regression_merged.csv").set_index(["method", "cls"])
+        cols = [("all6", None), ("main", None), ("far", None), ("pre", None)]
+        L = [r"\begin{tabular}{lrrrrrrrr}", r"\toprule",
+             r" & \multicolumn{2}{c}{All six} & \multicolumn{2}{c}{08 and 10} & \multicolumn{2}{c}{06, 07, 11, 12} & \multicolumn{2}{c}{08 only} \\",
+             r"\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}",
+             r"09h speed (km/h) & Min. & $p$ & Min. & $p$ & Min. & $p$ & Min. & $p$ \\", r"\midrule",
+             r"\multicolumn{9}{l}{\textit{Precision-weighted cells (main version)}} \\"]  # fmt: skip
+
+        def get(meth, tab, con, c):
+            return mg.loc[(meth, c)] if con == "all6" else tab.loc[(con, c)]
+
+        for c in CLS:
+            cells = []
+            for con, _ in cols:
+                r = get("precision", rc, con, c)
+                cells += [f(r.minutes), pval(r.p)]
+            L.append(f"\\quad {CLS[c]} & " + " & ".join(cells) + r" \\")
+        L += [
+            r"\addlinespace",
+            r"\multicolumn{9}{l}{\textit{Cells at 50--70 km/h, other estimators}} \\",
+        ]
+        for lab, meth, tab in (("Unweighted cells", "controls", ru),
+                               ("Unweighted, no weather", "nocontrols", rn),
+                               ("Huber fit, plain mean", "robust_background", rb),
+                               ("Huber weights on all residuals", "huber", hb)):  # fmt: skip
+            cells = []
+            for con, _ in cols:
+                r = get(meth, tab, con, "50-70")
+                cells += [f(r.minutes), pval(r.p)]
+            L.append(f"\\quad {lab} & " + " & ".join(cells) + r" \\")
+        L += [r"\bottomrule", r"\end{tabular}"]
+        write("regression_short", L)
+        r = mg.loc[("precision", "50-70")]
+        m("regMergedFast", f(r.minutes))
+        m("pRegMergedFast", pval(r.p))
+        m("negRegMergedFast", int(r.n_neg))
     m("regUnwFast", f(ru.loc[("main", "50-70")].minutes))
     m("pRegUnwFast", pval(ru.loc[("main", "50-70")].p))
     m("regRbFast", f(rb.loc[("main", "50-70")].minutes))
@@ -294,7 +332,7 @@ def main() -> None:
         L = [r"\begin{tabular}{lrrrrrr}", r"\toprule",
              r" & \multicolumn{2}{c}{District, 2024 local} & \multicolumn{2}{c}{Neighbourhood, 2023 general} & \multicolumn{2}{c}{Neighbourhood, 2024 local} \\",
              r"\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}",
-             r"Usual 09h speed (km/h) & Slope & $p$ & Slope & $p$ & Slope & $p$ \\", r"\midrule"]  # fmt: skip
+             r"09h speed (km/h) & Slope & $p$ & Slope & $p$ & Slope & $p$ \\", r"\midrule"]  # fmt: skip
         for c in CLS:
             cells = []
             for src, _ in srcs:

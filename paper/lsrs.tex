@@ -33,7 +33,7 @@ from an ordinary date. On roads that usually flow at 50--70 km/h it is slower in
 the equivalent of \minFast{} minutes of full stop per vehicle, and a fixed-effects regression with
 weather controls and precision-weighted cells gives \regMainFast{} minutes. On slow local streets the
 response rises with the neighbourhood vote for the secular Republican People's Party (CHP), in all
-five years. Daily speed anomalies are spatially clustered on every date (Moran's $I$), so
+five years. Daily speed anomalies are spatially clustered on every date, so
 inference is carried out over dates rather than cells. Because the data discard stationary vehicles,
 the estimates are lower bounds on the delay.
 
@@ -46,7 +46,7 @@ ritual; traffic speed; Istanbul
 At 09:05 on 10 November, the minute in 1938 when Mustafa Kemal Atatürk, founder of the Republic, died, sirens sound across
 Turkey, people stand in silence, and many drivers stop where they are. No rule obliges them to stop,
 and how many do has never been measured. A synchronized stop on the road, however, leaves a trace in
-traffic data, and that trace is behaviour.
+traffic data.
 
 This letter measures the trace and locates it in space. The data are the hourly speeds that the
 Istanbul Metropolitan Municipality (İBB) publishes for geohash cells of about 1.2 by 0.6 km. The
@@ -165,20 +165,23 @@ the same weekday (vertical position jittered); filled diamonds are 10 November.}
 \end{figure}
 
 Table~\ref{tab:reg} gives the regression version, which also uses the days between the pool dates,
-fixed effects and weather. It confirms the result for the 50--70 class, again in all five years. The
-contrast also responds to a fast neighbouring hour, and on 10 November the 10:00 hour was itself fast
-in these cells; against hours that do not adjoin the siren the estimate is smaller and also negative in
-every year. Weighting observations by a Huber fit gives a smaller estimate because it trims the event
+fixed effects and weather. Its first column measures the 09:00 hour against all six other morning
+hours, the reference also used for the political gradient below; the other columns split this
+reference. With precision-weighted cells the 50--70 class is slower against every reference, in all
+five years against the merged and the adjacent hours. The estimate is largest against the adjacent
+hours, because on 10 November the 10:00 hour was itself fast in these cells, and smallest against the
+08:00 hour alone. Weighting observations by a Huber fit gives a smaller estimate because it trims the event
 itself: among slow 09:00 cell-hours it down-weights \hbEventNeg\% on 10 November against
 \hbPlaceboNeg\% on placebo dates.
 
 \begin{table}[t]\centering
 \caption{Regression version. Cell-by-date and cell-by-day-type-by-hour effects, school-break hour
 effects, and hourly rain and temperature are partialled out over all days within eight weeks of
-10 November; the event statistic uses the residuals of the pool dates. Minutes are full-stop-equivalent
+10 November; the event statistic uses the residuals of the pool dates. Column headings give the reference
+hours for 09:00; ``All six'' is the mean of 06, 07, 08, 10, 11 and 12. Minutes are full-stop-equivalent
 minutes; $p$-values are one-sided placebo-date $p$-values.}
 \label{tab:reg}
-\Tab{regression}
+\Tab{regression_short}
 \end{table}
 
 \subsection{Which neighbourhoods}
@@ -210,21 +213,23 @@ the absence of a gradient at district level fits the more inclusive commemoratio
 
 \subsection{Robustness}
 
-Table~\ref{tab:rob} varies one choice at a time for the 50--70 class. Pools from the two adjacent weeks
-to every same-weekday date of the year, trend removal and weather adjustment leave the estimate
-significant. The pandemic years do not drive it. In 2020, schools did not reopen after the autumn break of
-16--20 November and a nationwide weekend curfew began on 20 November, both after the event; keeping
-only the 2020 dates before 20 November, or only the years 2022--2024, gives similar estimates. The estimate is sensitive to the reference hour, and is weakest
-against 08:00 alone. A stop equivalent to half a minute over all cells would be detected in
-\powerAllHalf\% of simulations, so the small city-wide estimate is informative.
-
-\begin{table}[!b]\centering
+\begin{table}[!t]\centering
 \caption{Robustness, cells at 50--70~km/h. Each row changes one feature of the main specification.
 $p$-values are one-sided placebo-date $p$-values; ``Years $<0$'' counts years with a negative
 estimate.}
 \label{tab:rob}
 \Tab{robustness_short}
 \end{table}
+
+
+Table~\ref{tab:rob} varies one choice at a time for the 50--70 class. Pools from the two adjacent weeks
+to every same-weekday date of the year, trend removal and weather adjustment leave the estimate
+significant. The pandemic years do not drive it: keeping only the 2020 dates before the school closures and
+curfews that began on 20 November 2020, or only the years 2022--2024, gives similar estimates. The estimate is sensitive to the reference hour, and is weakest
+against 08:00 alone. A stop equivalent to half a minute over all cells would be detected in
+\powerAllHalf\% of simulations, so the small city-wide estimate is informative.
+
+
 
 \section{Conclusion}
 
