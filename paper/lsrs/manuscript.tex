@@ -1,0 +1,701 @@
+\documentclass[pdflatex,sn-basic]{sn-jnl}
+
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage[title]{appendix}
+\usepackage{xcolor}
+\usepackage{textcomp}
+\usepackage{url}
+
+\raggedbottom
+
+\newcommand{\regUnwFast}{0.55}
+\newcommand{\pRegUnwFast}{0.010}
+\newcommand{\regRbFast}{0.56}
+\newcommand{\pRegRbFast}{0.009}
+\newcommand{\regHbFast}{0.24}
+\newcommand{\pRegHbFast}{0.040}
+\newcommand{\hbEventNeg}{15.8}
+\newcommand{\hbPlaceboNeg}{13.4}
+\newcommand{\kurtPrec}{11}
+\newcommand{\kurtHuber}{38}
+\newcommand{\kurtPlain}{22}
+\newcommand{\slopeMergedSlow}{\ensuremath{-}0.92}
+\newcommand{\pSlopeMergedSlow}{0.0009}
+\newcommand{\pSlopeMergedSlowHolm}{0.004}
+\newcommand{\negSlopeMergedSlow}{5}
+\newcommand{\pSlopeMergedSlowLocal}{0.0004}
+\newcommand{\pSlopeMergedSlowDistrict}{0.032}
+\newcommand{\nSigDistrict}{1}
+\newcommand{\slopeDistrictMainSlow}{\ensuremath{-}0.19}
+\newcommand{\pSlopeDistrictMainSlow}{0.292}
+\newcommand{\negSlopeDistrictMainSlow}{4}
+\newcommand{\pSlopeDistrictMainSlowHolm}{1.000}
+\newcommand{\slopeDistrictMainFast}{\ensuremath{-}0.27}
+\newcommand{\pSlopeDistrictMainFast}{0.370}
+\newcommand{\negSlopeDistrictMainFast}{3}
+\newcommand{\pSlopeDistrictMainFastHolm}{1.000}
+\newcommand{\slopeDistrictMainMid}{\ensuremath{-}0.01}
+\newcommand{\pSlopeDistrictMainMid}{0.956}
+\newcommand{\negSlopeDistrictMainMid}{2}
+\newcommand{\pSlopeDistrictMainMidHolm}{1.000}
+\newcommand{\slopeDistrictMainAll}{\ensuremath{-}0.03}
+\newcommand{\pSlopeDistrictMainAll}{0.791}
+\newcommand{\negSlopeDistrictMainAll}{2}
+\newcommand{\pSlopeDistrictMainAllHolm}{1.000}
+\newcommand{\slopeDistrictFarSlow}{\ensuremath{-}0.52}
+\newcommand{\pSlopeDistrictFarSlow}{0.011}
+\newcommand{\negSlopeDistrictFarSlow}{5}
+\newcommand{\pSlopeDistrictFarSlowHolm}{0.112}
+\newcommand{\slopeDistrictFarFast}{\ensuremath{-}0.23}
+\newcommand{\pSlopeDistrictFarFast}{0.482}
+\newcommand{\negSlopeDistrictFarFast}{3}
+\newcommand{\pSlopeDistrictFarFastHolm}{1.000}
+\newcommand{\slopeDistrictFarMid}{\ensuremath{-}0.22}
+\newcommand{\pSlopeDistrictFarMid}{0.481}
+\newcommand{\negSlopeDistrictFarMid}{4}
+\newcommand{\pSlopeDistrictFarMidHolm}{1.000}
+\newcommand{\slopeDistrictFarAll}{\ensuremath{-}0.30}
+\newcommand{\pSlopeDistrictFarAll}{0.093}
+\newcommand{\negSlopeDistrictFarAll}{4}
+\newcommand{\pSlopeDistrictFarAllHolm}{0.932}
+\newcommand{\nSigGeneral}{3}
+\newcommand{\slopeGeneralMainSlow}{\ensuremath{-}0.60}
+\newcommand{\pSlopeGeneralMainSlow}{0.009}
+\newcommand{\negSlopeGeneralMainSlow}{4}
+\newcommand{\pSlopeGeneralMainSlowHolm}{0.087}
+\newcommand{\slopeGeneralMainFast}{\ensuremath{-}0.53}
+\newcommand{\pSlopeGeneralMainFast}{0.227}
+\newcommand{\negSlopeGeneralMainFast}{4}
+\newcommand{\pSlopeGeneralMainFastHolm}{1.000}
+\newcommand{\slopeGeneralMainMid}{\ensuremath{-}0.01}
+\newcommand{\pSlopeGeneralMainMid}{0.980}
+\newcommand{\negSlopeGeneralMainMid}{2}
+\newcommand{\pSlopeGeneralMainMidHolm}{1.000}
+\newcommand{\slopeGeneralMainAll}{\ensuremath{-}0.05}
+\newcommand{\pSlopeGeneralMainAll}{0.747}
+\newcommand{\negSlopeGeneralMainAll}{3}
+\newcommand{\pSlopeGeneralMainAllHolm}{1.000}
+\newcommand{\slopeGeneralFarSlow}{\ensuremath{-}1.08}
+\newcommand{\pSlopeGeneralFarSlow}{0.0007}
+\newcommand{\negSlopeGeneralFarSlow}{5}
+\newcommand{\pSlopeGeneralFarSlowHolm}{0.007}
+\newcommand{\slopeGeneralFarFast}{\ensuremath{-}0.70}
+\newcommand{\pSlopeGeneralFarFast}{0.106}
+\newcommand{\negSlopeGeneralFarFast}{5}
+\newcommand{\pSlopeGeneralFarFastHolm}{1.000}
+\newcommand{\slopeGeneralFarMid}{\ensuremath{-}0.12}
+\newcommand{\pSlopeGeneralFarMid}{0.723}
+\newcommand{\negSlopeGeneralFarMid}{4}
+\newcommand{\pSlopeGeneralFarMidHolm}{1.000}
+\newcommand{\slopeGeneralFarAll}{\ensuremath{-}0.37}
+\newcommand{\pSlopeGeneralFarAll}{0.032}
+\newcommand{\negSlopeGeneralFarAll}{5}
+\newcommand{\pSlopeGeneralFarAllHolm}{0.318}
+\newcommand{\nSigNeighbourhood}{2}
+\newcommand{\slopeNeighbourhoodMainSlow}{\ensuremath{-}0.72}
+\newcommand{\pSlopeNeighbourhoodMainSlow}{0.001}
+\newcommand{\negSlopeNeighbourhoodMainSlow}{5}
+\newcommand{\pSlopeNeighbourhoodMainSlowHolm}{0.014}
+\newcommand{\slopeNeighbourhoodMainFast}{\ensuremath{-}0.66}
+\newcommand{\pSlopeNeighbourhoodMainFast}{0.169}
+\newcommand{\negSlopeNeighbourhoodMainFast}{4}
+\newcommand{\pSlopeNeighbourhoodMainFastHolm}{1.000}
+\newcommand{\slopeNeighbourhoodMainMid}{\ensuremath{-}0.04}
+\newcommand{\pSlopeNeighbourhoodMainMid}{0.895}
+\newcommand{\negSlopeNeighbourhoodMainMid}{2}
+\newcommand{\pSlopeNeighbourhoodMainMidHolm}{1.000}
+\newcommand{\slopeNeighbourhoodMainAll}{\ensuremath{-}0.04}
+\newcommand{\pSlopeNeighbourhoodMainAll}{0.809}
+\newcommand{\negSlopeNeighbourhoodMainAll}{3}
+\newcommand{\pSlopeNeighbourhoodMainAllHolm}{1.000}
+\newcommand{\slopeNeighbourhoodFarSlow}{\ensuremath{-}1.19}
+\newcommand{\pSlopeNeighbourhoodFarSlow}{0.0004}
+\newcommand{\negSlopeNeighbourhoodFarSlow}{5}
+\newcommand{\pSlopeNeighbourhoodFarSlowHolm}{0.004}
+\newcommand{\slopeNeighbourhoodFarFast}{\ensuremath{-}0.69}
+\newcommand{\pSlopeNeighbourhoodFarFast}{0.144}
+\newcommand{\negSlopeNeighbourhoodFarFast}{4}
+\newcommand{\pSlopeNeighbourhoodFarFastHolm}{1.000}
+\newcommand{\slopeNeighbourhoodFarMid}{\ensuremath{-}0.21}
+\newcommand{\pSlopeNeighbourhoodFarMid}{0.540}
+\newcommand{\negSlopeNeighbourhoodFarMid}{4}
+\newcommand{\pSlopeNeighbourhoodFarMidHolm}{1.000}
+\newcommand{\slopeNeighbourhoodFarAll}{\ensuremath{-}0.31}
+\newcommand{\pSlopeNeighbourhoodFarAll}{0.085}
+\newcommand{\negSlopeNeighbourhoodFarAll}{4}
+\newcommand{\pSlopeNeighbourhoodFarAllHolm}{0.854}
+\newcommand{\nSlopeTests}{10}
+\newcommand{\pSideRegMin}{0.418}
+\newcommand{\nCellsGeneral}{3\,030}
+\newcommand{\sdChpGeneral}{12.1}
+\newcommand{\nCellsMahalle}{3\,029}
+\newcommand{\sdChpMahalle}{13.6}
+\newcommand{\medMatched}{100}
+\newcommand{\regMainAll}{0.05}
+\newcommand{\pRegMainAll}{0.376}
+\newcommand{\regMainFast}{0.57}
+\newcommand{\pRegMainFast}{0.002}
+\newcommand{\regMainSlow}{\ensuremath{-}0.04}
+\newcommand{\pRegMainSlow}{0.561}
+\newcommand{\regMainMid}{0.24}
+\newcommand{\pRegMainMid}{0.115}
+\newcommand{\regFarAll}{\ensuremath{-}0.03}
+\newcommand{\pRegFarAll}{0.553}
+\newcommand{\regFarFast}{0.41}
+\newcommand{\pRegFarFast}{0.062}
+\newcommand{\regFarSlow}{0.29}
+\newcommand{\pRegFarSlow}{0.215}
+\newcommand{\regFarMid}{0.24}
+\newcommand{\pRegFarMid}{0.243}
+\newcommand{\regPreAll}{\ensuremath{-}0.17}
+\newcommand{\pRegPreAll}{0.792}
+\newcommand{\regPreFast}{0.28}
+\newcommand{\pRegPreFast}{0.174}
+\newcommand{\regPreSlow}{\ensuremath{-}0.46}
+\newcommand{\pRegPreSlow}{0.890}
+\newcommand{\regPreMid}{\ensuremath{-}0.37}
+\newcommand{\pRegPreMid}{0.832}
+\newcommand{\regNoCtlFast}{0.61}
+\newcommand{\pRegNoCtlFast}{0.005}
+\newcommand{\negRegMainFast}{5}
+\newcommand{\nYears}{5}
+\newcommand{\nDates}{79}
+\newcommand{\nPlacebo}{74}
+\newcommand{\nAssign}{983\,040}
+\newcommand{\cellsAll}{2\,305}
+\newcommand{\cellsFast}{391}
+\newcommand{\shareFast}{17}
+\newcommand{\estAll}{\ensuremath{-}0.30}
+\newcommand{\minAll}{0.18}
+\newcommand{\pAll}{0.116}
+\newcommand{\negAll}{3}
+\newcommand{\estFast}{\ensuremath{-}1.07}
+\newcommand{\minFast}{0.64}
+\newcommand{\secFast}{38}
+\newcommand{\pFast}{0.003}
+\newcommand{\pFastStep}{0.015}
+\newcommand{\pFastHolm}{0.012}
+\newcommand{\pFastSign}{0.031}
+\newcommand{\ciFastLo}{0.26}
+\newcommand{\ciFastHi}{1.05}
+\newcommand{\ciAllLo}{\ensuremath{-}0.07}
+\newcommand{\ciAllHi}{0.43}
+\newcommand{\pOmnibus}{0.015}
+\newcommand{\minMid}{0.26}
+\newcommand{\pMid}{0.133}
+\newcommand{\pMidStep}{0.328}
+\newcommand{\minSlow}{0.04}
+\newcommand{\pSlow}{0.441}
+\newcommand{\minMotor}{0.01}
+\newcommand{\pMotor}{0.486}
+\newcommand{\pDiffSlow}{0.039}
+\newcommand{\pDiffMid}{0.093}
+\newcommand{\pDiffMotor}{0.006}
+\newcommand{\minRobPilot}{0.56}
+\newcommand{\pRobPilot}{0.009}
+\newcommand{\minRobAllPilot}{0.21}
+\newcommand{\pRobAllPilot}{0.067}
+\newcommand{\minRobAdjacent}{0.56}
+\newcommand{\pRobAdjacent}{0.012}
+\newcommand{\minRobAllAdjacent}{0.17}
+\newcommand{\pRobAllAdjacent}{0.128}
+\newcommand{\minRobFour}{0.90}
+\newcommand{\pRobFour}{0.0002}
+\newcommand{\minRobAllFour}{0.18}
+\newcommand{\pRobAllFour}{0.065}
+\newcommand{\minRobTwelve}{0.73}
+\newcommand{\pRobTwelve}{0.0004}
+\newcommand{\minRobAllTwelve}{0.15}
+\newcommand{\pRobAllTwelve}{0.180}
+\newcommand{\minRobYear}{0.52}
+\newcommand{\pRobYear}{0.043}
+\newcommand{\minRobAllYear}{0.08}
+\newcommand{\pRobAllYear}{0.327}
+\newcommand{\minRobBreak}{0.71}
+\newcommand{\pRobBreak}{0.0006}
+\newcommand{\minRobAllBreak}{0.19}
+\newcommand{\pRobAllBreak}{0.100}
+\newcommand{\minRobTrend}{0.64}
+\newcommand{\pRobTrend}{0.002}
+\newcommand{\minRobAllTrend}{0.18}
+\newcommand{\pRobAllTrend}{0.111}
+\newcommand{\minRobPre}{0.32}
+\newcommand{\pRobPre}{0.208}
+\newcommand{\minRobAllPre}{\ensuremath{-}0.13}
+\newcommand{\pRobAllPre}{0.691}
+\newcommand{\minRobPost}{0.93}
+\newcommand{\pRobPost}{0.008}
+\newcommand{\minRobAllPost}{0.49}
+\newcommand{\pRobAllPost}{0.029}
+\newcommand{\minRobWide}{0.56}
+\newcommand{\pRobWide}{0.015}
+\newcommand{\minRobAllWide}{0.13}
+\newcommand{\pRobAllWide}{0.241}
+\newcommand{\minRobNet}{0.67}
+\newcommand{\pRobNet}{0.014}
+\newcommand{\minRobAllNet}{0.02}
+\newcommand{\pRobAllNet}{0.469}
+\newcommand{\minRobOther}{0.51}
+\newcommand{\pRobOther}{0.014}
+\newcommand{\minRobRain}{0.59}
+\newcommand{\pRobRain}{0.004}
+\newcommand{\minRobAllRain}{0.16}
+\newcommand{\pRobAllRain}{0.135}
+\newcommand{\minRobWeekday}{0.52}
+\newcommand{\pRobWeekday}{0.030}
+\newcommand{\minRobAllWeekday}{0.15}
+\newcommand{\pRobAllWeekday}{0.202}
+\newcommand{\minRobBalanced}{0.72}
+\newcommand{\pRobBalanced}{0.002}
+\newcommand{\minRobAllBalanced}{0.23}
+\newcommand{\pRobAllBalanced}{0.064}
+\newcommand{\minRobRank}{\ensuremath{-}11.95}
+\newcommand{\pRobRank}{0.005}
+\newcommand{\minRobAllRank}{\ensuremath{-}26.94}
+\newcommand{\pRobAllRank}{0.164}
+\newcommand{\nAssignYear}{186\,174\,144}
+\newcommand{\minLooLo}{0.52}
+\newcommand{\minLooHi}{0.75}
+\newcommand{\pLooMax}{0.030}
+\newcommand{\minRobLo}{0.32}
+\newcommand{\minRobHi}{0.93}
+\newcommand{\nRobSpecs}{29}
+\newcommand{\nRobSig}{26}
+\newcommand{\minspFast}{\ensuremath{-}4.81}
+\newcommand{\minspFastPct}{4.7}
+\newcommand{\pMinspFast}{0.015}
+\newcommand{\minspAll}{\ensuremath{-}3.49}
+\newcommand{\minspAllPct}{3.4}
+\newcommand{\pMinspAll}{0.026}
+\newcommand{\negMinspAll}{4}
+\newcommand{\pMaxFast}{0.483}
+\newcommand{\maxFast}{\ensuremath{-}0.04}
+\newcommand{\pVehFast}{0.468}
+\newcommand{\vehFast}{\ensuremath{-}0.39}
+\newcommand{\floorShareFast}{1.9}
+\newcommand{\pFloorShareFast}{0.014}
+\newcommand{\placSevenFast}{0.19}
+\newcommand{\pPlacSevenFast}{0.621}
+\newcommand{\placSevenAll}{\ensuremath{-}0.28}
+\newcommand{\pPlacSevenAll}{0.244}
+\newcommand{\placElevenFast}{\ensuremath{-}0.43}
+\newcommand{\pPlacElevenFast}{0.127}
+\newcommand{\placElevenAll}{\ensuremath{-}0.38}
+\newcommand{\pPlacElevenAll}{0.030}
+\newcommand{\nHoursLow}{3}
+\newcommand{\nHours}{22}
+\newcommand{\hoursLowList}{06, 09 and 18}
+\newcommand{\curNine}{\ensuremath{-}0.93}
+\newcommand{\pCurNine}{0.012}
+\newcommand{\curTen}{1.02}
+\newcommand{\curEight}{0.19}
+\newcommand{\minBinFifty}{0.84}
+\newcommand{\pBinFifty}{0.001}
+\newcommand{\minBinSixty}{0.42}
+\newcommand{\pBinSixty}{0.089}
+\newcommand{\minEurope}{0.66}
+\newcommand{\minAsia}{0.64}
+\newcommand{\pSideDiff}{0.969}
+\newcommand{\minChpLow}{0.64}
+\newcommand{\minChpMid}{0.88}
+\newcommand{\minChpHigh}{0.51}
+\newcommand{\pChpDiffMin}{0.450}
+\newcommand{\nDistricts}{19}
+\newcommand{\corrChp}{\ensuremath{-}0.05}
+\newcommand{\nDistNeg}{14}
+\newcommand{\designEffect}{4.7}
+\newcommand{\naiveSe}{0.20}
+\newcommand{\dateSd}{0.45}
+\newcommand{\minFastTwenty}{0.18}
+\newcommand{\poolTwenty}{16}
+\newcommand{\minFastTwentyOne}{0.92}
+\newcommand{\poolTwentyOne}{16}
+\newcommand{\minFastTwentyTwo}{0.23}
+\newcommand{\poolTwentyTwo}{16}
+\newcommand{\minFastTwentyThree}{0.74}
+\newcommand{\poolTwentyThree}{16}
+\newcommand{\minFastTwentyFour}{1.12}
+\newcommand{\poolTwentyFour}{15}
+\newcommand{\yearFastLo}{2020}
+\newcommand{\yearFastHi}{2024}
+\newcommand{\minFastYearLo}{0.18}
+\newcommand{\minFastYearHi}{1.12}
+\newcommand{\floorShareEarly}{0.1}
+\newcommand{\floorShareLate}{29}
+\newcommand{\nMonths}{61}
+\newcommand{\cellHours}{100}
+\newcommand{\idxStat}{1.5}
+\newcommand{\idxCtrlMean}{\ensuremath{-}0.2}
+\newcommand{\idxCtrlSd}{1.3}
+\newcommand{\idxN}{35}
+\newcommand{\idxRank}{5}
+\newcommand{\idxP}{0.139}
+\newcommand{\idxRankShort}{5}
+\newcommand{\idxRankLong}{7}
+\newcommand{\idxBefore}{78}
+\newcommand{\idxAfter}{72}
+\newcommand{\idxFall}{6}
+\newcommand{\breakLo}{6}
+\newcommand{\breakHi}{7}
+\newcommand{\vehLo}{38}
+\newcommand{\vehHi}{67}
+\newcommand{\gammaMax}{3}
+\newcommand{\powerAllHalf}{96}
+\newcommand{\powerFastHalf}{68}
+\newcommand{\powerAllQuarter}{49}
+\newcommand{\powerFastQuarter}{29}
+\newcommand{\minRobFar}{0.43}
+\newcommand{\pRobFar}{0.101}
+\newcommand{\negRobFar}{3}
+\newcommand{\minRobAllFar}{0.19}
+\newcommand{\pRobAllFar}{0.245}
+\newcommand{\estTenFast}{1.05}
+\newcommand{\pTenFast}{0.032}
+\newcommand{\posTenFast}{4}
+\newcommand{\estTenAll}{0.58}
+\newcommand{\pTenAll}{0.070}
+\newcommand{\estEightFast}{\ensuremath{-}0.12}
+\newcommand{\pEightFast}{0.424}
+\newcommand{\estNineFar}{\ensuremath{-}0.73}
+\newcommand{\pRobZ}{0.002}
+\newcommand{\minRobTen}{0.74}
+\newcommand{\minRobQuad}{0.77}
+\newcommand{\minPoolLo}{0.52}
+\newcommand{\minPoolHi}{0.90}
+\newcommand{\pPoolMax}{0.043}
+\newcommand{\minspPreFast}{1.8}
+\newcommand{\pMinspPreFast}{0.256}
+\newcommand{\minspPostFast}{7.5}
+\newcommand{\pMinspPostFast}{0.003}
+\newcommand{\minRobWeighted}{0.62}
+\newcommand{\pRobWeighted}{0.046}
+\newcommand{\poolFirst}{15 September}
+\newcommand{\moranPlacebo}{0.16}
+\newcommand{\moranEvent}{0.18}
+\newcommand{\pMoran}{0.160}
+\newcommand{\moranPlaceboFast}{0.25}
+\newcommand{\moranEventFast}{0.31}
+\newcommand{\pMoranFast}{0.099}
+\newcommand{\pMoranSlow}{0.195}
+\newcommand{\moranSharePos}{100}
+\newcommand{\lisaCells}{2,318}
+\newcommand{\lisaLL}{101}
+\newcommand{\lisaHH}{82}
+\newcommand{\lisaChance}{116}
+\newcommand{\minPanPre}{0.69}
+\newcommand{\pPanPre}{0.001}
+\newcommand{\minPanRegPre}{0.58}
+\newcommand{\pPanRegPre}{0.002}
+\newcommand{\minPanNoTwenty}{0.75}
+\newcommand{\pPanNoTwenty}{0.002}
+\newcommand{\minPanRegNoTwenty}{0.62}
+\newcommand{\pPanRegNoTwenty}{0.004}
+\newcommand{\minPanNoCovid}{0.70}
+\newcommand{\pPanNoCovid}{0.014}
+\newcommand{\minPanRegNoCovid}{0.59}
+\newcommand{\pPanRegNoCovid}{0.018}
+\newcommand{\nPanPreDates}{72}
+
+\begin{document}
+
+\title{Where a nationwide minute of silence slows a city:  Istanbul's roads at 09:05 on 10 November}
+
+\abstract{Every 10 November at 09:05 sirens sound across Turkey in memory of Atat\"urk, and many
+drivers stop on the road. We ask where in a city's road network this one-minute act leaves a trace.
+We use open hourly speed records for about \cellsAll{} geohash cells of roughly one square kilometre
+in Istanbul, 2020--2024. Within each cell and day we compare the 09:00 hour with its neighbours, and
+we compare 10 November with \nPlacebo{} same-weekday dates, judging significance against all
+\nAssign{} assignments of one date per year. Averaged over the city the hour is not distinguishable
+from an ordinary date. On roads that usually flow at 50--70 km/h it is slower in all five years, by
+the equivalent of \minFast{} minutes of full stop per vehicle, and a fixed-effects regression with
+weather controls and precision-weighted cells gives \regMainFast{} minutes. On slow local streets the
+response rises with the neighbourhood vote for the secular Republican People's Party (CHP), in all
+five years. Daily speed anomalies are spatially clustered on every date (Moran's $I$), so
+inference is carried out over dates rather than cells. Because the data discard stationary vehicles,
+the estimates are lower bounds on the delay.}
+
+\keywords{spatial heterogeneity, placebo inference, probe data, collective ritual, traffic speed, Istanbul}
+
+\pacs[JEL Classification]{R41, C12, C23, Z13, D72}
+
+\maketitle
+
+
+\section{Introduction}
+
+At 09:05 on 10 November, the minute in 1938 when Mustafa Kemal Atat\"urk, founder of the Republic, died, sirens sound across
+Turkey, people stand in silence, and many drivers stop where they are. No rule obliges them to stop,
+and how many do has never been measured. A synchronized stop on the road, however, leaves a trace in
+traffic data, and that trace is behaviour.
+
+This letter measures the trace and locates it in space. The data are the hourly speeds that the
+Istanbul Metropolitan Municipality (\.{I}BB) publishes for geohash cells of about 1.2 by 0.6 km. The
+design compares, within each cell and day, the 09:00 hour with the hours before and after it, and
+compares this contrast on 10 November with other dates of the same weekday. Two spatial questions
+follow. On which roads does the stop register? And does it vary with the political leaning of the
+neighbourhood, as accounts of secular, voluntary commemoration suggest \citep{ozyurek2004}?
+
+The stop registers on arterial roads that usually flow at 50--70 km/h. It does not register on
+congested streets, where traffic already stops and starts, or on motorways. Within the slow, local
+streets, where drivers are most likely to live nearby, neighbourhoods with a higher CHP vote slow
+down more. Throughout, neighbouring cells share day-to-day shocks, so the evidence comes from
+comparing dates, not from the number of cells.
+
+The letter relates to three literatures. Studies that infer collective acts from passive data use the
+same time slot in other weeks as the counterfactual, with informal inference \citep{bagrow2011}.
+Studies of one-day events in road data compare an event day with adjacent weeks
+\citep{redelmeier2008}; a reanalysis shows that a wider pool of control dates changes the
+conclusions \citep{zhang2016}. Studies of traffic shocks measure effects of a day or longer
+\citep{anderson2014}. Here the shock lasts a minute, its timing within the day identifies it, and a
+wide pool of placebo dates supplies the reference distribution.
+
+\section{Data}
+
+The \.{I}BB open data portal publishes the Hourly Traffic Density Data Set, one file per month, January
+2020 to January 2025.\footnote{\url{https://data.ibb.gov.tr/dataset/hourly-traffic-density-data-set},
+\.{I}BB Open Data License.} Each row gives, for one six-character geohash cell and one hour, the average,
+minimum and maximum speed and the number of distinct probe vehicles, as described on the portal. About
+\cellsAll{} cells report in a typical hour, and the median cell records \vehLo{} to \vehHi{} vehicles
+at 09:00. The lowest recorded speed is never zero: it is about 6~km/h until December 2020 and 1~km/h
+afterwards. Stationary vehicles are therefore removed before averaging, and a vehicle standing still
+contributes nothing to the hourly mean.
+
+The five commemorations fell on a Tuesday (2020) through Sunday (2024). For each year the pool contains
+10 November and every other date of the same weekday within eight weeks on either side, without public
+holidays and the schools' autumn break, which began on the Monday after 10 November and would
+otherwise supply the natural control date one week later. This gives \nDates{} dates, of which
+\nPlacebo{} are placebo dates. Cells are grouped by their usual 09:00 speed into four classes (below 30,
+30--50, 50--70 and at least 70~km/h).
+
+Hourly rain and temperature come from the Open-Meteo reanalysis archive. Neighbourhood (mahalle) vote
+shares come from the Turkish Statistical Institute for the 2023 parliamentary election and the 2024
+mayoral election; the two CHP shares correlate at 0.94. Each cell receives the area-weighted share of
+the land-registry neighbourhood polygons it overlaps; \nCellsGeneral{} cells are at least half covered,
+and across them the 2023 CHP share has a standard deviation of \sdChpGeneral{} points.
+
+\section{Method}
+
+Let $v_{gyd}(h)$ be the mean speed in cell $g$ on date $d$ of year $y$ in hour $h$. The within-day
+contrast is
+\begin{equation}
+c_{gyd} = \ln v_{gyd}(9) - \tfrac12\left[\ln v_{gyd}(8) + \ln v_{gyd}(10)\right],
+\end{equation}
+which cancels anything that scales the whole morning. For the cells observed on 10 November and on at
+least three quarters of the pool dates, $M_{yd}$ is the mean over cells of $c_{gyd}$ minus the cell's
+pool mean. The statistic for date $d$ is its difference from the other $K_y-1$ dates of its year, and
+the estimate is the mean over years on the event dates $e_y$:
+\begin{equation}
+T_y(d) = M_{yd} - \frac{1}{K_y-1}\sum_{d' \neq d} M_{yd'}, \qquad D = \frac15 \sum_y T_y(e_y).
+\end{equation}
+We report $m = 60(1 - e^{D})$, the minutes for which every vehicle would have to stand still to lower
+the hour's mean speed by $D$. Since stationary observations are discarded, the mean is a running
+speed in the sense of \citet{wardrop1952}: only braking, crawling and restarting enter, and $m$ is a
+lower bound on the delay per vehicle.
+
+\paragraph{Inference.} The anomaly of a cell on a date, its contrast minus its mean over the other
+pool dates, is spatially clustered. With row-standardized queen contiguity between geohash cells,
+Moran's $I$ of the anomaly averages \moranPlacebo{} across placebo dates and is positive on
+\moranSharePos\% of them, and the variance of a date's mean contrast is \designEffect{} times what
+independent cells would give. Neighbouring cells thus move together from one day to the next, and
+standard errors that treat cells, or a handful of treated dates, as independent over-reject
+\citep{bertrand2004}. We therefore compute the statistic for every assignment of one date per year
+(\nAssign{} in all) and report the share of assignments at least as low as the observed one, as in a
+placebo test \citep{abadie2010}. This allows any dependence between cells within a date. Four speed
+classes are tested, so we also report stepdown-adjusted $p$-values \citep{romano2005b}.
+
+\paragraph{Regression and political gradient.} A fixed-effects version uses every day within eight
+weeks of the event. We regress $\ln v_{gdh}$ (hours 06--12) on cell-by-date effects, cell-by-hour
+effects for each day type, school-break hour effects, and hourly rain, a wet-hour indicator and
+temperature, and form the event statistic from the residuals of the pool dates; under the null this
+is the covariance-adjusted randomization test of \citet{rosenbaum2002}. Residuals are heavy-tailed, and
+robust M-estimation would also down-weight cell-hours in which vehicles stopped. We therefore weight
+cells, not observations: each cell receives the inverse of its residual variance on days outside
+the pool \citep{ferman2019}. For the political gradient the response of a cell is its 09:00 residual
+against the mean of the six other hours from 06 to 12, which combines the adjacent and the distant
+reference hours. We regress each date's cell-level response on the standardized CHP share by weighted least squares and judge the slope against the
+same assignments.
+
+\section{Results}
+
+\subsection{Which roads}
+
+Table~\ref{tab:main} gives the estimates of the main design, which uses only the same-weekday pool
+dates and no controls. Over all cells the slowdown on 10 November is within the range of ordinary
+dates. In cells that usually flow at 50--70~km/h it is negative in every year
+(Figure~\ref{fig:placebo}) and remains significant after adjustment for the four classes; the other
+classes are close to zero. In this class the lowest recorded speed in the 09:00 hour fell by
+\minspFastPct\%, while the highest speed and the number of vehicles did not change, as braking and
+restarting would produce.
+
+\begin{table}[t]\centering
+\caption{Main design: effect of the 10 November siren on speed in the 09:00 hour, 2020--2024, from
+same-weekday pool dates without controls. ``Effect'' is $D$ in log points $\times 100$; full-stop
+minutes are $60(1-e^{D})$. The interval inverts the placebo-date test. $p$-values are one-sided
+shares of \nAssign{} assignments of one date per year; the stepdown adjustment covers the four speed
+classes.}
+\label{tab:main}
+{\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Usual 09h speed & Cells & Effect & Full-stop & 90\% interval & Years & \multicolumn{2}{c}{$p$-value} \\
+\cmidrule(lr){7-8}
+(km/h) & & ($\times 100$) & minutes & (minutes) & negative & single & stepdown \\
+\midrule
+All cells & 2\,305 & \ensuremath{-}0.30 & 0.18 & \ensuremath{-}0.07 to 0.43 & 3 of 5 & 0.116 & -- \\
+\addlinespace
+$<30$ & 518 & \ensuremath{-}0.06 & 0.04 & \ensuremath{-}0.42 to 0.47 & 2 of 5 & 0.441 & 0.718 \\
+30--50 & 608 & \ensuremath{-}0.44 & 0.26 & \ensuremath{-}0.12 to 0.65 & 3 of 5 & 0.133 & 0.328 \\
+50--70 & 391 & \ensuremath{-}1.07 & 0.64 & 0.26 to 1.05 & 5 of 5 & 0.003 & 0.015 \\
+$\geq 70$ & 788 & \ensuremath{-}0.02 & 0.01 & \ensuremath{-}0.32 to 0.36 & 3 of 5 & 0.486 & 0.718 \\
+\bottomrule
+\end{tabular}\par}
+\end{table}
+
+\begin{figure}[t]\centering
+\includegraphics[width=.95\linewidth]{fig_placebo_dates_bw.pdf}
+\caption{The statistic $T_y(d)$ for each date of each year's pool. Open circles are placebo dates of
+the same weekday (vertical position jittered); filled diamonds are 10 November.}
+\label{fig:placebo}
+\end{figure}
+
+Table~\ref{tab:reg} gives the regression version, which also uses the days between the pool dates,
+fixed effects and weather. It confirms the result for the 50--70 class, again in all five years. The
+contrast also responds to a fast neighbouring hour, and on 10 November the 10:00 hour was itself fast
+in these cells; against hours that do not adjoin the siren the estimate is smaller and also negative in
+every year. Weighting observations by a Huber fit gives a smaller estimate because it trims the event
+itself: among slow 09:00 cell-hours it down-weights \hbEventNeg\% on 10 November against
+\hbPlaceboNeg\% on placebo dates.
+
+\begin{table}[t]\centering
+\caption{Regression version. Cell-by-date and cell-by-day-type-by-hour effects, school-break hour
+effects, and hourly rain and temperature are partialled out over all days within eight weeks of
+10 November; the event statistic uses the residuals of the pool dates. Minutes are full-stop-equivalent
+minutes; $p$-values are one-sided placebo-date $p$-values.}
+\label{tab:reg}
+{\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{2}{c}{09 vs 08 and 10} & \multicolumn{2}{c}{09 vs 06, 07, 11, 12} & \multicolumn{2}{c}{09 vs 08} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Usual 09h speed (km/h) & Minutes & $p$ & Minutes & $p$ & Minutes & $p$ \\
+\midrule
+\multicolumn{7}{l}{\textit{Precision-weighted cells (main version)}} \\
+\quad All cells & 0.05 & 0.376 & \ensuremath{-}0.03 & 0.553 & \ensuremath{-}0.17 & 0.792 \\
+\quad $<30$ & \ensuremath{-}0.04 & 0.561 & 0.29 & 0.215 & \ensuremath{-}0.46 & 0.890 \\
+\quad 30--50 & 0.24 & 0.115 & 0.24 & 0.243 & \ensuremath{-}0.37 & 0.832 \\
+\quad 50--70 & 0.57 & 0.002 & 0.41 & 0.062 & 0.28 & 0.174 \\
+\quad $\geq 70$ & \ensuremath{-}0.07 & 0.640 & \ensuremath{-}0.26 & 0.869 & \ensuremath{-}0.12 & 0.653 \\
+\addlinespace
+\multicolumn{7}{l}{\textit{Cells at 50--70 km/h, other estimators}} \\
+\quad Unweighted cells & 0.55 & 0.010 & 0.26 & 0.219 & 0.28 & 0.238 \\
+\quad Unweighted, no weather controls & 0.61 & 0.005 & 0.31 & 0.179 & 0.32 & 0.206 \\
+\quad Huber background fit, plain mean & 0.56 & 0.009 & 0.27 & 0.211 & 0.29 & 0.228 \\
+\quad Full Huber (weights on every residual) & 0.24 & 0.040 & 0.10 & 0.305 & \ensuremath{-}0.02 & 0.536 \\
+\bottomrule
+\end{tabular}\par}
+\end{table}
+
+\subsection{Which neighbourhoods}
+
+\begin{table}[!t]\centering
+\caption{Political gradient. Slope of the cell-level event response (regression version, 09:00
+against the mean of 06, 07, 08, 10, 11 and 12) on the CHP vote share, standardized over cells, in
+log points $\times 100$ per standard deviation; a negative slope means a larger slowdown where the
+CHP share is higher. $p$-values are two-sided placebo-date $p$-values.}
+\label{tab:pol}
+{\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{2}{c}{District, 2024 local} & \multicolumn{2}{c}{Neighbourhood, 2023 general} & \multicolumn{2}{c}{Neighbourhood, 2024 local} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Usual 09h speed (km/h) & Slope & $p$ & Slope & $p$ & Slope & $p$ \\
+\midrule
+All cells & \ensuremath{-}0.21 & 0.184 & \ensuremath{-}0.26 & 0.108 & \ensuremath{-}0.21 & 0.190 \\
+$<30$ & \ensuremath{-}0.41 & 0.032 & \ensuremath{-}0.92 & 0.0009 & \ensuremath{-}1.02 & 0.0004 \\
+30--50 & \ensuremath{-}0.15 & 0.567 & \ensuremath{-}0.08 & 0.783 & \ensuremath{-}0.15 & 0.624 \\
+50--70 & \ensuremath{-}0.24 & 0.427 & \ensuremath{-}0.63 & 0.129 & \ensuremath{-}0.66 & 0.144 \\
+$\geq 70$ & \ensuremath{-}0.05 & 0.846 & 0.08 & 0.753 & 0.21 & 0.397 \\
+\bottomrule
+\end{tabular}\par}
+\end{table}
+
+
+On slow streets the vehicles in a cell are more likely to belong to the surrounding neighbourhood,
+so the local vote is a closer proxy for the drivers there than on arterials and motorways that pass
+through. Table~\ref{tab:pol} reports the slope of the cell-level response on the standardized CHP
+share, for the 09:00 hour against the mean of the six other morning hours. In cells below 30~km/h a
+one-standard-deviation higher 2023 CHP share goes with a larger slowdown, a slope of $\slopeMergedSlow$
+log points ($\times 100$), negative in all five years, and the slope remains significant after Holm
+adjustment for the five groups of cells ($p = \pSlopeMergedSlowHolm$). The 2024 mayoral vote gives the
+same result. District shares give a weaker version, because districts mix neighbourhoods of
+different leanings, and the European and Asian sides do not differ. The gradient fits the secular,
+long-settled urban profile that \citet{ozyurek2004} associates with voluntary Atat\"urk commemoration;
+the absence of a gradient at district level fits the more inclusive commemoration described by
+\citet{goldman2018}.
+
+
+
+\subsection{Robustness}
+
+Table~\ref{tab:rob} varies one choice at a time for the 50--70 class. Pools from the two adjacent weeks
+to every same-weekday date of the year, trend removal and weather adjustment leave the estimate
+significant. The pandemic years do not drive it. In 2020, schools did not reopen after the autumn break of
+16--20 November and a nationwide weekend curfew began on 20 November, both after the event; keeping
+only the 2020 dates before 20 November, or only the years 2022--2024, gives similar estimates. The estimate is sensitive to the reference hour, and is weakest
+against 08:00 alone. A stop equivalent to half a minute over all cells would be detected in
+\powerAllHalf\% of simulations, so the small city-wide estimate is informative.
+
+\begin{table}[!b]\centering
+\caption{Robustness, cells at 50--70~km/h. Each row changes one feature of the main specification.
+$p$-values are one-sided placebo-date $p$-values; ``Years $<0$'' counts years with a negative
+estimate.}
+\label{tab:rob}
+{\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrr}
+\toprule
+Specification & Minutes & $p$ & Years $<0$ \\
+\midrule
+\multicolumn{4}{l}{\textit{Placebo-date pool}} \\
+\quad Main specification ($\pm 8$ weeks) & 0.64 & 0.003 & 5 of 5 \\
+\quad Adjacent weeks only (3 and 17 Nov) & 0.56 & 0.012 & 5 of 5 \\
+\quad $\pm 4$ weeks & 0.90 & 0.0002 & 5 of 5 \\
+\quad $\pm 12$ weeks & 0.73 & 0.0004 & 5 of 5 \\
+\quad All same-weekday dates of the year & 0.52 & 0.043 & 5 of 5 \\
+\addlinespace
+\multicolumn{4}{l}{\textit{Trend and weather}} \\
+\quad Linear trend removed within year & 0.64 & 0.002 & 5 of 5 \\
+\quad Adjusted for rain and temperature & 0.59 & 0.004 & 5 of 5 \\
+\addlinespace
+\multicolumn{4}{l}{\textit{Reference hours}} \\
+\quad 08 only & 0.32 & 0.208 & 3 of 5 \\
+\quad 10 only & 0.93 & 0.008 & 4 of 5 \\
+\quad 06, 07, 11, 12 (none adjacent) & 0.43 & 0.101 & 3 of 5 \\
+\addlinespace
+\multicolumn{4}{l}{\textit{Cells}} \\
+\quad Cells with $\geq 10$ vehicles at 09h & 0.74 & 0.0010 & 5 of 5 \\
+\quad Speed class from other days & 0.51 & 0.014 & 4 of 5 \\
+\addlinespace
+\multicolumn{4}{l}{\textit{Pandemic}} \\
+\quad 2020 dates before school closures (20 Nov) & 0.69 & 0.001 & 5 of 5 \\
+\quad Without 2020 & 0.75 & 0.002 & 4 of 4 \\
+\quad 2022--2024 only & 0.70 & 0.014 & 3 of 3 \\
+\bottomrule
+\end{tabular}\par}
+\end{table}
+
+\section{Conclusion}
+
+A one-minute nationwide act leaves a spatially specific trace in hourly road data. In Istanbul it
+appears on arterial roads that usually flow at 50--70~km/h, where the 09:00 hour of 10 November is
+slower than its neighbours in every year, and on slow local streets it rises with the neighbourhood's
+secular vote. Averaged over the city it is indistinguishable from an ordinary day. Two features of
+the design matter for others who use such data for brief events: the strong spatial dependence of
+daily anomalies, which makes the date the unit of inference, and the removal of stationary vehicles,
+which makes hourly averages a lower bound on any stop. Minute-level speeds on the same roads would
+measure the depth and length of the stop directly.
+
+\bibliography{references}
+
+\end{document}

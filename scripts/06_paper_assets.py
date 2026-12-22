@@ -284,6 +284,32 @@ def main() -> None:
     L[-1] = r"\bottomrule"
     L.append(r"\end{tabular}")
     write("politics", L)
+    # letter version: one merged reference (09 vs 06, 07, 08, 10, 11, 12), three vote measures
+    if (D / "politics_merged.csv").exists():
+        pm = pd.read_csv(D / "politics_merged.csv")
+        pm = pm[pm.source != "event"]
+        tw = pm.pivot_table(index=["source", "cls"], columns="alt", values="p")
+        tw["two"] = (2 * tw.min(axis=1)).clip(upper=1)
+        te = pm[pm.alt == "less"].set_index(["source", "cls"])
+        L = [r"\begin{tabular}{lrrrrrr}", r"\toprule",
+             r" & \multicolumn{2}{c}{District, 2024 local} & \multicolumn{2}{c}{Neighbourhood, 2023 general} & \multicolumn{2}{c}{Neighbourhood, 2024 local} \\",
+             r"\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}",
+             r"Usual 09h speed (km/h) & Slope & $p$ & Slope & $p$ & Slope & $p$ \\", r"\midrule"]  # fmt: skip
+        for c in CLS:
+            cells = []
+            for src, _ in srcs:
+                cells += [f(100 * te.loc[(src, c)].est), pval(tw.loc[(src, c)].two)]
+            L.append(f"{CLS[c]} & " + " & ".join(cells) + r" \\")
+        L += [r"\bottomrule", r"\end{tabular}"]
+        write("politics_short", L)
+        g = tw.loc["mahalle_general2023"].two
+        holm = dict(zip(g.index, __import__("saygi.dateri", fromlist=["holm"]).holm(g.to_numpy())))
+        m("slopeMergedSlow", f(100 * te.loc[("mahalle_general2023", "<30")].est))
+        m("pSlopeMergedSlow", pval(g["<30"]))
+        m("pSlopeMergedSlowHolm", pval(holm["<30"]))
+        m("negSlopeMergedSlow", int(te.loc[("mahalle_general2023", "<30")].n_neg))
+        m("pSlopeMergedSlowLocal", pval(tw.loc[("mahalle_local2024", "<30")].two))
+        m("pSlopeMergedSlowDistrict", pval(tw.loc[("district_local2024", "<30")].two))
     for src, sn in srcs:
         fam = pw.loc[src].loc[["main", "far"]]
         m(f"nSig{sn}", int((fam.two < 0.05).sum()))
@@ -547,6 +573,82 @@ def main() -> None:
         txt = readme.read_text()
         i, j = txt.index("<!-- results:start -->"), txt.index("<!-- results:end -->")
         readme.write_text(txt[:i] + "<!-- results:start -->\n" + "\n".join(md) + "\n" + txt[j:])
+    # ------------------------------------------------------------ spatial and pandemic checks
+    sp = D / "spatial_moran.csv"
+    if sp.exists():
+        mo = pd.read_csv(sp).set_index("cls")
+        m("moranPlacebo", f(mo.loc["all", "I_placebo"]))
+        m("moranEvent", f(mo.loc["all", "I_event"]))
+        m("pMoran", pval(mo.loc["all", "p"]))
+        m("moranPlaceboFast", f(mo.loc["50-70", "I_placebo"]))
+        m("moranEventFast", f(mo.loc["50-70", "I_event"]))
+        m("pMoranFast", pval(mo.loc["50-70", "p"]))
+        m("pMoranSlow", pval(mo.loc["<30", "p"]))
+        m("moranSharePos", f"{100 * mo.loc['all', 'share_placebo_pos']:.0f}")
+        ls = json.load(open(D / "spatial_lisa_summary.json"))
+        m("lisaCells", f"{ls['cells']:,}")
+        m("lisaLL", ls["LL"])
+        m("lisaHH", ls["HH"])
+        m("lisaChance", round(0.05 * ls["cells"]))
+        pc = pd.read_csv(D / "pandemic_checks.csv").set_index(["design", "variant", "cls"])
+        for key, var in (("Pre", "2020 before 20 Nov"), ("NoTwenty", "without 2020"),
+                         ("NoCovid", "without 2020 and 2021")):  # fmt: skip
+            r = pc.loc[("main", var, "50-70")]
+            m(f"minPan{key}", f(r.minutes))
+            m(f"pPan{key}", pval(r.p))
+            r = pc.loc[("regression_main", var, "50-70")]
+            m(f"minPanReg{key}", f(r.minutes))
+            m(f"pPanReg{key}", pval(r.p))
+        m("nPanPreDates", int(pc.loc[("main", "2020 before 20 Nov", "50-70")].dates))
+
+    # ------------------------------------------------------------ short robustness table (letter)
+    if (D / "pandemic_checks.csv").exists():
+        rb5 = rob[rob.cls == "50-70"].set_index("spec")
+        pcs = pd.read_csv(D / "pandemic_checks.csv").set_index(["design", "variant", "cls"])
+        rowsS = [
+            ("Placebo-date pool", None),
+            (
+                "Main specification ($\\pm 8$ weeks)",
+                rb5.loc["Main: +-8 weeks, school-break dates dropped"],
+            ),
+            ("Adjacent weeks only (3 and 17 Nov)", rb5.loc["Adjacent weeks only (3 and 17 Nov)"]),
+            ("$\\pm 4$ weeks", rb5.loc["+-4 weeks"]),
+            ("$\\pm 12$ weeks", rb5.loc["+-12 weeks"]),
+            ("All same-weekday dates of the year", rb5.loc["All same-weekday dates of the year"]),
+            ("Trend and weather", None),
+            ("Linear trend removed within year", rb5.loc["Linear trend removed within year"]),
+            ("Adjusted for rain and temperature", rb5.loc["Adjusted for rain and temperature"]),
+            ("Reference hours", None),
+            ("08 only", rb5.loc["Reference hour 08 only"]),
+            ("10 only", rb5.loc["Reference hour 10 only"]),
+            (
+                "06, 07, 11, 12 (none adjacent)",
+                rb5.loc["Reference hours 06, 07, 11, 12 (none adjacent)"],
+            ),
+            ("Cells", None),
+            ("Cells with $\\geq 10$ vehicles at 09h", rb5.loc["Cells with >= 10 vehicles at 09h"]),
+            ("Speed class from other days", rb5.loc["Speed class from other days"]),
+            ("Pandemic", None),
+            (
+                "2020 dates before school closures (20 Nov)",
+                pcs.loc[("main", "2020 before 20 Nov", "50-70")],
+            ),
+            ("Without 2020", pcs.loc[("main", "without 2020", "50-70")]),
+            ("2022--2024 only", pcs.loc[("main", "without 2020 and 2021", "50-70")]),
+        ]
+        L = ["\\begin{tabular}{lrrr}", "\\toprule",
+             "Specification & Minutes & $p$ & Years $<0$ \\\\", "\\midrule"]  # fmt: skip
+        for lab, r in rowsS:
+            if r is None:
+                if L[-1] != "\\midrule":
+                    L.append("\\addlinespace")
+                L.append(f"\\multicolumn{{4}}{{l}}{{\\textit{{{lab}}}}} \\\\")
+            else:
+                L.append(f"\\quad {lab} & {f(r.minutes)} & {pval(r.p)} & "
+                         f"{int(r.n_neg)} of {int(r.n_years)} \\\\")  # fmt: skip
+        L += ["\\bottomrule", "\\end{tabular}"]
+        write("robustness_short", L)
+
     out = ["% generated by scripts/06_paper_assets.py -- do not edit"]
     out += [f"\\newcommand{{\\{k}}}{{{v}}}" for k, v in macros.items()]
     Path("paper/numbers.tex").write_text("\n".join(out) + "\n")

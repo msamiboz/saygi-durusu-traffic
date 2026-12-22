@@ -13,6 +13,11 @@ if __name__ == "__main__":
     plots.placebo_dates(
         pd.read_csv(D / "date_stats_main.csv", parse_dates=["date"]), F / "fig_placebo_dates"
     )
+    plots.placebo_dates(
+        pd.read_csv(D / "date_stats_main.csv", parse_dates=["date"]),
+        F / "fig_placebo_dates_bw",
+        bw=True,
+    )
     plots.speed_profile(pd.read_csv(D / "speed_profile.csv"), F / "fig_speed_profile")
     plots.hour_curvature(pd.read_csv(D / "hour_curvature.csv"), F / "fig_hour_curvature")
     plots.index_2026(pd.read_csv(D / "index_2026_profile.csv"), F / "fig_index_2026")

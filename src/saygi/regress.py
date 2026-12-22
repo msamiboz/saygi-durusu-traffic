@@ -133,6 +133,8 @@ CONTRASTS = {
     "main": {9: 1, 8: -0.5, 10: -0.5},
     "far": {9: 1, 6: -0.25, 7: -0.25, 11: -0.25, 12: -0.25},
     "pre": {9: 1, 8: -1},
+    # the two references above merged: 09 against all six other hours, equal weights
+    "all6": {9: 1, **{h: -1 / 6 for h in (6, 7, 8, 10, 11, 12)}},
 }
 
 

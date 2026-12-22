@@ -15,6 +15,7 @@
 \title{The remembrance stop in traffic data:\\ Istanbul at 09:05 on 10 November, 2020--2024}
 \author{Mehmet Sami Boz}
 \date{November 2026}
+% JEL: R41, C12, C23, Z13, Z10, D72
 
 \begin{document}
 \maketitle
@@ -680,6 +681,39 @@ that enter the contrast, and we regard this estimate as the more cautious one.
 with $p$-values of at most \pLooMax. Without 2024, when the event fell on a Sunday, the estimate is
 \minRobWeekday{} minutes. Without 2020, the year of the higher speed threshold and of pandemic
 restrictions, it rises to \minLooHi.
+
+\paragraph{Pandemic.} On 17 November 2020 the government announced that schools would not reopen
+after the autumn break of 16--20 November and that a nationwide weekend curfew would begin on
+20 November; weekday night curfews followed in early December. The 2020 event date falls
+before these measures, but seven of its placebo dates fall after them. Keeping only the 2020 dates
+before 20 November (\nPanPreDates{} dates in all) gives \minPanPre{} minutes for the 50--70 class
+($p = \pPanPre$); the precision-weighted regression gives \minPanRegPre{} ($p = \pPanRegPre$).
+Without 2020 the two estimates are \minPanNoTwenty{} ($p = \pPanNoTwenty$) and \minPanRegNoTwenty{}
+($p = \pPanRegNoTwenty$). With only 2022--2024, the years after all pandemic measures had ended,
+they are \minPanNoCovid{} ($p = \pPanNoCovid$) and \minPanRegNoCovid{} ($p = \pPanRegNoCovid$).
+
+\paragraph{Spatial dependence.} The anomaly of a cell on a date, its contrast minus its mean over the
+other dates of the pool, is spatially clustered. With queen contiguity between geohash cells
+(row-standardized weights), Moran's $I$ of the anomaly averages \moranPlacebo{} across placebo dates
+and is positive on \moranSharePos\% of them. Neighbouring cells therefore share
+day-specific shocks, and a test that treated cells as independent would overstate the precision of
+the estimate; the date-level test allows for this. On 10 November the anomaly is not more clustered
+than on other dates: Moran's $I$ is \moranEvent{} for all cells ($p = \pMoran$) and \moranEventFast{}
+against \moranPlaceboFast{} for the 50--70 class ($p = \pMoranFast$). The slowdown is spread along
+the network rather than concentrated in a few places. A map of local Moran statistics (LISA)
+for the five-year mean event anomaly (Figure~\ref{fig:lisa}) marks \lisaLL{} of
+\lisaCells{} cells as significantly slow next to slow neighbours and \lisaHH{} as fast next to fast
+neighbours at the 5\% level, against about \lisaChance{} that chance alone would mark in the two
+groups together; we read the map as description only.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth]{../figures/lisa_map.pdf}
+\caption{Local Moran clusters of the event anomaly, five-year mean. Each square is a geohash-6
+cell; the anomaly is the cell's contrast on 10 November minus its mean over the placebo dates, in
+units of its placebo-date standard deviation. Queen contiguity, 999 conditional permutations,
+5\% level.}
+\label{fig:lisa}
+\end{figure}
 
 \paragraph{Sensitivity and power.} Following \citet{rosenbaum2002book}, we ask how far the uniform
 benchmark must fail before the conclusion changes. If within each year the odds of being the event

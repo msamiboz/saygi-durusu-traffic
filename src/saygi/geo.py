@@ -202,3 +202,40 @@ def tuik_general_neighbourhood_votes(paths, election: str = "general2023") -> pd
     out["election"] = election
     out["key"] = out.ilce.map(_norm_name) + "|" + out.mahalle.map(_norm_name)
     return out
+
+
+def queen_weights(geohashes) -> tuple[list[str], object]:
+    """Row-standardized queen-contiguity weights between geohash-6 cells (the up to eight
+    cells that share an edge or a corner). Returns the cell order and a scipy sparse matrix."""
+    from scipy import sparse
+
+    cells = list(geohashes)
+    bb = np.array([geohash_bbox(g) for g in cells])
+    cx, cy = (bb[:, 0] + bb[:, 2]) / 2, (bb[:, 1] + bb[:, 3]) / 2
+    dx, dy = float(np.median(bb[:, 2] - bb[:, 0])), float(np.median(bb[:, 3] - bb[:, 1]))
+    ix, iy = np.rint((cx - cx.min()) / dx).astype(int), np.rint((cy - cy.min()) / dy).astype(int)
+    pos = {(a, b): k for k, (a, b) in enumerate(zip(ix, iy))}
+    rows, cols = [], []
+    for k, (a, b) in enumerate(zip(ix, iy)):
+        for da in (-1, 0, 1):
+            for db in (-1, 0, 1):
+                j = pos.get((a + da, b + db))
+                if j is not None and j != k:
+                    rows.append(k)
+                    cols.append(j)
+    W = sparse.csr_matrix((np.ones(len(rows)), (rows, cols)), shape=(len(cells), len(cells)))
+    deg = np.asarray(W.sum(axis=1)).ravel()
+    W = sparse.diags(np.where(deg > 0, 1 / np.maximum(deg, 1), 0)) @ W
+    return cells, W
+
+
+def morans_i(x: np.ndarray, W) -> float:
+    """Global Moran's I of x under row-standardized W (cells without neighbours contribute zero)."""
+    z = x - x.mean()
+    return float(len(z) / W.sum() * (z @ (W @ z)) / (z @ z))
+
+
+def local_moran(x: np.ndarray, W) -> np.ndarray:
+    """Local Moran I_i = z_i * (W z)_i / m2."""
+    z = x - x.mean()
+    return z * (W @ z) / (z @ z / len(z))

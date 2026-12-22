@@ -1,0 +1,243 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,caption,setspace}
+\usepackage[round,authoryear]{natbib}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{../figures/}}
+\captionsetup{font=small,labelfont=bf}
+\setstretch{1.12}
+\input{numbers}
+\newcommand{\Tab}[1]{\begin{center}\footnotesize\setlength{\tabcolsep}{4.5pt}\input{tables/#1}\end{center}}
+
+% Letters in Spatial and Resource Sciences version. Build the submission with
+%   python3 tools/sn_flatten.py paper/lsrs.tex paper/lsrs
+\title{Where a nationwide minute of silence slows a city:\\ Istanbul's roads at 09:05 on 10 November}
+\author{Anonymous}
+\date{}
+% JEL: R41, C12, C23, Z13, D72
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Every 10 November at 09:05 sirens sound across Turkey in memory of Atatürk, and many
+drivers stop on the road. We ask where in a city's road network this one-minute act leaves a trace.
+We use open hourly speed records for about \cellsAll{} geohash cells of roughly one square kilometre
+in Istanbul, 2020--2024. Within each cell and day we compare the 09:00 hour with its neighbours, and
+we compare 10 November with \nPlacebo{} same-weekday dates, judging significance against all
+\nAssign{} assignments of one date per year. Averaged over the city the hour is not distinguishable
+from an ordinary date. On roads that usually flow at 50--70 km/h it is slower in all five years, by
+the equivalent of \minFast{} minutes of full stop per vehicle, and a fixed-effects regression with
+weather controls and precision-weighted cells gives \regMainFast{} minutes. On slow local streets the
+response rises with the neighbourhood vote for the secular Republican People's Party (CHP), in all
+five years. Daily speed anomalies are spatially clustered on every date (Moran's $I$), so
+inference is carried out over dates rather than cells. Because the data discard stationary vehicles,
+the estimates are lower bounds on the delay.
+
+\medskip\noindent\textbf{Keywords:} spatial heterogeneity; placebo inference; probe data; collective
+ritual; traffic speed; Istanbul
+\end{abstract}
+
+\section{Introduction}
+
+At 09:05 on 10 November, the minute in 1938 when Mustafa Kemal Atatürk, founder of the Republic, died, sirens sound across
+Turkey, people stand in silence, and many drivers stop where they are. No rule obliges them to stop,
+and how many do has never been measured. A synchronized stop on the road, however, leaves a trace in
+traffic data, and that trace is behaviour.
+
+This letter measures the trace and locates it in space. The data are the hourly speeds that the
+Istanbul Metropolitan Municipality (İBB) publishes for geohash cells of about 1.2 by 0.6 km. The
+design compares, within each cell and day, the 09:00 hour with the hours before and after it, and
+compares this contrast on 10 November with other dates of the same weekday. Two spatial questions
+follow. On which roads does the stop register? And does it vary with the political leaning of the
+neighbourhood, as accounts of secular, voluntary commemoration suggest \citep{ozyurek2004}?
+
+The stop registers on arterial roads that usually flow at 50--70 km/h. It does not register on
+congested streets, where traffic already stops and starts, or on motorways. Within the slow, local
+streets, where drivers are most likely to live nearby, neighbourhoods with a higher CHP vote slow
+down more. Throughout, neighbouring cells share day-to-day shocks, so the evidence comes from
+comparing dates, not from the number of cells.
+
+The letter relates to three literatures. Studies that infer collective acts from passive data use the
+same time slot in other weeks as the counterfactual, with informal inference \citep{bagrow2011}.
+Studies of one-day events in road data compare an event day with adjacent weeks
+\citep{redelmeier2008}; a reanalysis shows that a wider pool of control dates changes the
+conclusions \citep{zhang2016}. Studies of traffic shocks measure effects of a day or longer
+\citep{anderson2014}. Here the shock lasts a minute, its timing within the day identifies it, and a
+wide pool of placebo dates supplies the reference distribution.
+
+\section{Data}
+
+The İBB open data portal publishes the Hourly Traffic Density Data Set, one file per month, January
+2020 to January 2025.\footnote{\url{https://data.ibb.gov.tr/dataset/hourly-traffic-density-data-set},
+İBB Open Data License.} Each row gives, for one six-character geohash cell and one hour, the average,
+minimum and maximum speed and the number of distinct probe vehicles, as described on the portal. About
+\cellsAll{} cells report in a typical hour, and the median cell records \vehLo{} to \vehHi{} vehicles
+at 09:00. The lowest recorded speed is never zero: it is about 6~km/h until December 2020 and 1~km/h
+afterwards. Stationary vehicles are therefore removed before averaging, and a vehicle standing still
+contributes nothing to the hourly mean.
+
+The five commemorations fell on a Tuesday (2020) through Sunday (2024). For each year the pool contains
+10 November and every other date of the same weekday within eight weeks on either side, without public
+holidays and the schools' autumn break, which began on the Monday after 10 November and would
+otherwise supply the natural control date one week later. This gives \nDates{} dates, of which
+\nPlacebo{} are placebo dates. Cells are grouped by their usual 09:00 speed into four classes (below 30,
+30--50, 50--70 and at least 70~km/h).
+
+Hourly rain and temperature come from the Open-Meteo reanalysis archive. Neighbourhood (mahalle) vote
+shares come from the Turkish Statistical Institute for the 2023 parliamentary election and the 2024
+mayoral election; the two CHP shares correlate at 0.94. Each cell receives the area-weighted share of
+the land-registry neighbourhood polygons it overlaps; \nCellsGeneral{} cells are at least half covered,
+and across them the 2023 CHP share has a standard deviation of \sdChpGeneral{} points.
+
+\section{Method}
+
+Let $v_{gyd}(h)$ be the mean speed in cell $g$ on date $d$ of year $y$ in hour $h$. The within-day
+contrast is
+\begin{equation}
+c_{gyd} = \ln v_{gyd}(9) - \tfrac12\left[\ln v_{gyd}(8) + \ln v_{gyd}(10)\right],
+\end{equation}
+which cancels anything that scales the whole morning. For the cells observed on 10 November and on at
+least three quarters of the pool dates, $M_{yd}$ is the mean over cells of $c_{gyd}$ minus the cell's
+pool mean. The statistic for date $d$ is its difference from the other $K_y-1$ dates of its year, and
+the estimate is the mean over years on the event dates $e_y$:
+\begin{equation}
+T_y(d) = M_{yd} - \frac{1}{K_y-1}\sum_{d' \neq d} M_{yd'}, \qquad D = \frac15 \sum_y T_y(e_y).
+\end{equation}
+We report $m = 60(1 - e^{D})$, the minutes for which every vehicle would have to stand still to lower
+the hour's mean speed by $D$. Since stationary observations are discarded, the mean is a running
+speed in the sense of \citet{wardrop1952}: only braking, crawling and restarting enter, and $m$ is a
+lower bound on the delay per vehicle.
+
+\paragraph{Inference.} The anomaly of a cell on a date, its contrast minus its mean over the other
+pool dates, is spatially clustered. With row-standardized queen contiguity between geohash cells,
+Moran's $I$ of the anomaly averages \moranPlacebo{} across placebo dates and is positive on
+\moranSharePos\% of them, and the variance of a date's mean contrast is \designEffect{} times what
+independent cells would give. Neighbouring cells thus move together from one day to the next, and
+standard errors that treat cells, or a handful of treated dates, as independent over-reject
+\citep{bertrand2004}. We therefore compute the statistic for every assignment of one date per year
+(\nAssign{} in all) and report the share of assignments at least as low as the observed one, as in a
+placebo test \citep{abadie2010}. This allows any dependence between cells within a date. Four speed
+classes are tested, so we also report stepdown-adjusted $p$-values \citep{romano2005b}.
+
+\paragraph{Regression and political gradient.} A fixed-effects version uses every day within eight
+weeks of the event. We regress $\ln v_{gdh}$ (hours 06--12) on cell-by-date effects, cell-by-hour
+effects for each day type, school-break hour effects, and hourly rain, a wet-hour indicator and
+temperature, and form the event statistic from the residuals of the pool dates; under the null this
+is the covariance-adjusted randomization test of \citet{rosenbaum2002}. Residuals are heavy-tailed, and
+robust M-estimation would also down-weight cell-hours in which vehicles stopped. We therefore weight
+cells, not observations: each cell receives the inverse of its residual variance on days outside
+the pool \citep{ferman2019}. For the political gradient the response of a cell is its 09:00 residual
+against the mean of the six other hours from 06 to 12, which combines the adjacent and the distant
+reference hours. We regress each date's cell-level response on the standardized CHP share by weighted least squares and judge the slope against the
+same assignments.
+
+\section{Results}
+
+\subsection{Which roads}
+
+Table~\ref{tab:main} gives the estimates of the main design, which uses only the same-weekday pool
+dates and no controls. Over all cells the slowdown on 10 November is within the range of ordinary
+dates. In cells that usually flow at 50--70~km/h it is negative in every year
+(Figure~\ref{fig:placebo}) and remains significant after adjustment for the four classes; the other
+classes are close to zero. In this class the lowest recorded speed in the 09:00 hour fell by
+\minspFastPct\%, while the highest speed and the number of vehicles did not change, as braking and
+restarting would produce.
+
+\begin{table}[t]\centering
+\caption{Main design: effect of the 10 November siren on speed in the 09:00 hour, 2020--2024, from
+same-weekday pool dates without controls. ``Effect'' is $D$ in log points $\times 100$; full-stop
+minutes are $60(1-e^{D})$. The interval inverts the placebo-date test. $p$-values are one-sided
+shares of \nAssign{} assignments of one date per year; the stepdown adjustment covers the four speed
+classes.}
+\label{tab:main}
+\Tab{main}
+\end{table}
+
+\begin{figure}[t]\centering
+\includegraphics[width=.95\linewidth]{fig_placebo_dates_bw.pdf}
+\caption{The statistic $T_y(d)$ for each date of each year's pool. Open circles are placebo dates of
+the same weekday (vertical position jittered); filled diamonds are 10 November.}
+\label{fig:placebo}
+\end{figure}
+
+Table~\ref{tab:reg} gives the regression version, which also uses the days between the pool dates,
+fixed effects and weather. It confirms the result for the 50--70 class, again in all five years. The
+contrast also responds to a fast neighbouring hour, and on 10 November the 10:00 hour was itself fast
+in these cells; against hours that do not adjoin the siren the estimate is smaller and also negative in
+every year. Weighting observations by a Huber fit gives a smaller estimate because it trims the event
+itself: among slow 09:00 cell-hours it down-weights \hbEventNeg\% on 10 November against
+\hbPlaceboNeg\% on placebo dates.
+
+\begin{table}[t]\centering
+\caption{Regression version. Cell-by-date and cell-by-day-type-by-hour effects, school-break hour
+effects, and hourly rain and temperature are partialled out over all days within eight weeks of
+10 November; the event statistic uses the residuals of the pool dates. Minutes are full-stop-equivalent
+minutes; $p$-values are one-sided placebo-date $p$-values.}
+\label{tab:reg}
+\Tab{regression}
+\end{table}
+
+\subsection{Which neighbourhoods}
+
+\begin{table}[!t]\centering
+\caption{Political gradient. Slope of the cell-level event response (regression version, 09:00
+against the mean of 06, 07, 08, 10, 11 and 12) on the CHP vote share, standardized over cells, in
+log points $\times 100$ per standard deviation; a negative slope means a larger slowdown where the
+CHP share is higher. $p$-values are two-sided placebo-date $p$-values.}
+\label{tab:pol}
+\Tab{politics_short}
+\end{table}
+
+
+On slow streets the vehicles in a cell are more likely to belong to the surrounding neighbourhood,
+so the local vote is a closer proxy for the drivers there than on arterials and motorways that pass
+through. Table~\ref{tab:pol} reports the slope of the cell-level response on the standardized CHP
+share, for the 09:00 hour against the mean of the six other morning hours. In cells below 30~km/h a
+one-standard-deviation higher 2023 CHP share goes with a larger slowdown, a slope of $\slopeMergedSlow$
+log points ($\times 100$), negative in all five years, and the slope remains significant after Holm
+adjustment for the five groups of cells ($p = \pSlopeMergedSlowHolm$). The 2024 mayoral vote gives the
+same result. District shares give a weaker version, because districts mix neighbourhoods of
+different leanings, and the European and Asian sides do not differ. The gradient fits the secular,
+long-settled urban profile that \citet{ozyurek2004} associates with voluntary Atatürk commemoration;
+the absence of a gradient at district level fits the more inclusive commemoration described by
+\citet{goldman2018}.
+
+
+
+\subsection{Robustness}
+
+Table~\ref{tab:rob} varies one choice at a time for the 50--70 class. Pools from the two adjacent weeks
+to every same-weekday date of the year, trend removal and weather adjustment leave the estimate
+significant. The pandemic years do not drive it. In 2020, schools did not reopen after the autumn break of
+16--20 November and a nationwide weekend curfew began on 20 November, both after the event; keeping
+only the 2020 dates before 20 November, or only the years 2022--2024, gives similar estimates. The estimate is sensitive to the reference hour, and is weakest
+against 08:00 alone. A stop equivalent to half a minute over all cells would be detected in
+\powerAllHalf\% of simulations, so the small city-wide estimate is informative.
+
+\begin{table}[!b]\centering
+\caption{Robustness, cells at 50--70~km/h. Each row changes one feature of the main specification.
+$p$-values are one-sided placebo-date $p$-values; ``Years $<0$'' counts years with a negative
+estimate.}
+\label{tab:rob}
+\Tab{robustness_short}
+\end{table}
+
+\section{Conclusion}
+
+A one-minute nationwide act leaves a spatially specific trace in hourly road data. In Istanbul it
+appears on arterial roads that usually flow at 50--70~km/h, where the 09:00 hour of 10 November is
+slower than its neighbours in every year, and on slow local streets it rises with the neighbourhood's
+secular vote. Averaged over the city it is indistinguishable from an ordinary day. Two features of
+the design matter for others who use such data for brief events: the strong spatial dependence of
+daily anomalies, which makes the date the unit of inference, and the removal of stationary vehicles,
+which makes hourly averages a lower bound on any stop. Minute-level speeds on the same roads would
+measure the depth and length of the stop directly.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

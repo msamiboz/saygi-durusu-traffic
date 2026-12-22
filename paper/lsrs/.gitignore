@@ -1,0 +1,10 @@
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+build.log
+*.pdf
+!manuscript.pdf
+title_page.*
+author.json

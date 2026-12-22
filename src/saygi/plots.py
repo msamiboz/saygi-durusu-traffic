@@ -28,7 +28,8 @@ def _save(fig, path):
 
 
 def placebo_dates(S: pd.DataFrame, path, classes=("all", "50-70"),
-                  titles=("All cells", "Cells at 50-70 km/h")) -> None:  # fmt: skip
+                  titles=("All cells", "Cells at 50-70 km/h"), bw: bool = False) -> None:  # fmt: skip
+    ev_col, pl_col = ("black", "#7a7a7a") if bw else (EVENT, PLACEBO)
     fig, axes = plt.subplots(1, len(classes), figsize=(6.8, 2.6), sharey=True, sharex=True)
     rng = np.random.default_rng(3)
     for ax, c, title in zip(axes, classes, titles):
@@ -39,9 +40,9 @@ def placebo_dates(S: pd.DataFrame, path, classes=("all", "50-70"),
             T = dateri.loo_stat(g.M.to_numpy()) * 100
             ev = g.k.to_numpy() == 0
             ax.scatter(T[~ev], i + rng.uniform(-0.13, 0.13, (~ev).sum()), s=16, facecolors="none",
-                       edgecolors=PLACEBO, linewidths=0.8, zorder=2,
+                       edgecolors=pl_col, linewidths=0.8, zorder=2,
                        label="Placebo dates (same weekday)" if i == 0 else None)  # fmt: skip
-            ax.scatter(T[ev], [i], s=34, color=EVENT, marker="D", zorder=3, edgecolors="white",
+            ax.scatter(T[ev], [i], s=34, color=ev_col, marker="D", zorder=3, edgecolors="white",
                        linewidths=0.6, label="10 November" if i == 0 else None)  # fmt: skip
         ax.axvline(0, color=MUTED, lw=0.6, zorder=1)
         ax.set_yticks(range(len(years)), [str(y) for y in years])
